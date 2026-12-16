@@ -1,0 +1,117 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $Q_3$ be the graph on the eight binary triples, with two vertices adjacent exactly when they differ in one coordinate.",
+      "id": "en-cube-adjacency",
+      "lean_fragment": "def Erdos576CubeThree.Adjacent (x y : Fin 3 → Bool) : Prop :=\n  ∃ i : Fin 3, x i ≠ y i ∧ ∀ j : Fin 3, j ≠ i → x j = y j",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $\\operatorname{ex}(n,Q_3)$ denote the maximum number of edges of a simple graph on $n$ vertices that contains no subgraph isomorphic to $Q_3$.",
+      "id": "en-extremal-number",
+      "lean_fragment": "∃ G : SimpleGraph (Fin n),\n      ¬ Erdos576CubeThree.ContainsCube G ∧\n      c * (n : ℝ) ^ (8 / 5 : ℝ) < (G.edgeSet.ncard : ℝ)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A copy of $Q_3$ is an ordinary subgraph. Its eight vertices are distinct and all twelve cube edges must be present. Extra edges among those vertices are allowed. The constant $c$ is independent of $n$.",
+      "id": "en-ordinary-subgraph",
+      "lean_fragment": "def Erdos576CubeThree.ContainsCube {n : ℕ} (G : SimpleGraph (Fin n)) : Prop :=\n  ∃ f : (Fin 3 → Bool) ↪ Fin n,\n    ∀ x y : Fin 3 → Bool, Erdos576CubeThree.Adjacent x y → G.Adj (f x) (f y)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Is there a real constant $c>0$ for which the following holds for every sufficiently large integer $n$?\n\n$$\\operatorname{ex}(n,Q_3)>c\\,n^{8/5}.$$",
+      "id": "en-asymptotic-lower-bound",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  ∃ c : ℝ, 0 < c ∧ ∃ N : ℕ, ∀ n : ℕ, N ≤ n →\n    ∃ G : SimpleGraph (Fin n),\n      ¬ Erdos576CubeThree.ContainsCube G ∧\n      c * (n : ℝ) ^ (8 / 5 : ℝ) < (G.edgeSet.ncard : ℝ)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "设 $Q_3$ 为三维立方体图。它的八个顶点是二进制三元组，两个顶点恰好在一个坐标上不同时相邻。",
+      "id": "zh-cube-adjacency",
+      "lean_fragment": "def Erdos576CubeThree.Adjacent (x y : Fin 3 → Bool) : Prop :=\n  ∃ i : Fin 3, x i ≠ y i ∧ ∀ j : Fin 3, j ≠ i → x j = y j",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "设 $\\operatorname{ex}(n,Q_3)$ 为所有含 $n$ 个顶点且没有与 $Q_3$ 同构的子图的简单图的最大边数。",
+      "id": "zh-extremal-number",
+      "lean_fragment": "∃ G : SimpleGraph (Fin n),\n      ¬ Erdos576CubeThree.ContainsCube G ∧\n      c * (n : ℝ) ^ (8 / 5 : ℝ) < (G.edgeSet.ncard : ℝ)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$Q_3$ 的副本按普通子图理解。八个顶点须彼此不同，十二条立方体边都须存在，这些顶点之间可以有额外的边。常数 $c$ 与 $n$ 无关。",
+      "id": "zh-ordinary-subgraph",
+      "lean_fragment": "def Erdos576CubeThree.ContainsCube {n : ℕ} (G : SimpleGraph (Fin n)) : Prop :=\n  ∃ f : (Fin 3 → Bool) ↪ Fin n,\n    ∀ x y : Fin 3 → Bool, Erdos576CubeThree.Adjacent x y → G.Adj (f x) (f y)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "是否存在实常数 $c>0$，使得下列不等式对每个充分大的整数 $n$ 都成立？\n\n$$\\operatorname{ex}(n,Q_3)>c\\,n^{8/5}.$$",
+      "id": "zh-asymptotic-lower-bound",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  ∃ c : ℝ, 0 < c ∧ ∃ N : ℕ, ∀ n : ℕ, N ≤ n →\n    ∃ G : SimpleGraph (Fin n),\n      ¬ Erdos576CubeThree.ContainsCube G ∧\n      c * (n : ℝ) ^ (8 / 5 : ℝ) < (G.edgeSet.ncard : ℝ)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-4e2b7ed18a4f09e90ea6e003980fd0b3a76ad67a",
+  "reading": {
+    "en": {
+      "contribution": "The formal statement uses Boolean triples and edge-preserving injections to express a cube as an ordinary subgraph. It asks for a single positive constant and, for every sufficiently large vertex count, a cube-free graph whose edge count exceeds the proposed bound.",
+      "credit": "Paul Erdős states this question in Part III, item 2, equation (2) of his 1981 paper. He introduces the list as joint problems with Miklós Simonovits and credits their matching upper bound on the following page. Erdős had already asked in 1974 whether that upper bound was best possible. The four-cycle estimate and the separate one-edge-deleted cube result are located in the 1970 joint paper.",
+      "motivation": "For the ordinary three-dimensional cube, Erdős and Simonovits gave an upper bound of order at most n to the power 8/5. Avoiding four-cycles gives a lower bound of order n to the power 3/2. This question asks whether the exponent 8/5 can also be attained by a lower bound.",
+      "statement": "Let $Q_3$ be the graph on the eight binary triples, with two vertices adjacent exactly when they differ in one coordinate. Let $\\operatorname{ex}(n,Q_3)$ denote the maximum number of edges of a simple graph on $n$ vertices that contains no subgraph isomorphic to $Q_3$. Is there a real constant $c>0$ for which the following holds for every sufficiently large integer $n$?\n\n$$\\operatorname{ex}(n,Q_3)>c\\,n^{8/5}.$$",
+      "title": "A lower bound for the Turán number of the three-dimensional cube (Erdős Problem 576)"
+    },
+    "zh": {
+      "contribution": "形式化以布尔三元组和保边单射刻画作为普通子图出现的立方体，并固定同一个正实常数。对于每个充分大的顶点数，命题要求存在一张无立方体图，其边数严格超过所问下界。",
+      "credit": "Paul Erdős 在 1981 年论文第三部分第 2 项式（2）提出此问。他将这组问题称为自己和 Miklós Simonovits 喜爱的共同问题，并在下一页注明两人所得的同阶上界。Erdős 在 1974 年已问过该上界是否最优。四圈估计和删去一条边的立方体图的另一个结果均见两人的 1970 年合著论文。",
+      "motivation": "Erdős 和 Simonovits 证明了三维立方体图的极值数至多为 n 的 8/5 次幂的量级。禁四圈构造给出 n 的 3/2 次幂量级的下界。本题问能否取得 8/5 指数的下界。",
+      "statement": "设 $Q_3$ 为三维立方体图。它的八个顶点是二进制三元组，两个顶点恰好在一个坐标上不同时相邻。设 $\\operatorname{ex}(n,Q_3)$ 为所有含 $n$ 个顶点且没有与 $Q_3$ 同构的子图的简单图的最大边数。是否存在实常数 $c>0$，使得下列不等式对每个充分大的整数 $n$ 都成立？\n\n$$\\operatorname{ex}(n,Q_3)>c\\,n^{8/5}.$$",
+      "title": "三维立方体图极值数的下界（Erdős 第 576 题）"
+    }
+  },
+  "repository": "lean4human/L4H-20261216-074520-E4F8-ThreeDimensionalCubeTuranNumberLowerBound",
+  "review_scope": {
+    "boundary_cases": "Small n can be excluded by enlarging the cutoff. Extra edges among the selected vertices are allowed, and all three coordinates need to be inspected to verify the one-coordinate adjacency condition.",
+    "correspondence": {
+      "conclusion": "There exists a positive c such that every sufficiently large n admits such a graph with more than c times n to the power 8/5 edges.",
+      "correspondence": "Removing edges preserves avoidance, so the forcing threshold is exactly the maximal avoiding edge count plus one for n at least eight. If the stated lower bound holds for the forcing threshold with c, take c/2 for the extremal number once c times n to the power 8/5 is at least two. The reverse implication follows by adding one. Finite attainment makes the witness formulation equivalent to the extremal-number formulation.",
+      "definitions": "Fin 3 → Bool represents the vertices. Adjacent means differing in one coordinate. ContainsCube means an injective edge-preserving map into a simple graph. In the manuscript the extremal number is the maximal edge count among graphs omitting such a copy.",
+      "hypotheses": "The fixed graph has dimension three. The host is a finite simple graph with n vertices, omits the ordinary cube subgraph, and is required at every sufficiently large n for the same positive real c.",
+      "reviewer": "site-review--w3_Pv5_Q-bHlNKCsplf1sbVwvjHAqym53gByIUEISY",
+      "scope": "The target settles the separate three-dimensional lower-bound question. The general growth-rate question over fixed dimensions appears in the Erdős Problems 576 index. The known cube upper bound and the four-cycle and deleted-edge estimates provide context for the three-dimensional question.",
+      "source_statement": "Paul Erdős, Combinatorica 1 (1981), 25–42, author-archive PDF page 6, Part III item 2, equation (2) and the next line, asks whether the forcing threshold for the cube graph is strictly larger than a positive constant times n to the power 8/5."
+    },
+    "dependencies": "The formal target imports Mathlib and uses embeddings, SimpleGraph adjacency, finite edge cardinality and real powers. Mathematical review uses the displayed source definition and equation, and distinguishes the partial bounds in the 1970 joint paper.",
+    "domains": "Cube vertices are Boolean triples, host vertices have type Fin n for natural n, and the constant, strict comparison and exponent are real-valued.",
+    "nonvacuity": "For each n the admissible graph family contains the edgeless graph, has finitely many members, and admits a maximal edge count. A positive c and an eventual universal quantifier make the lower-bound requirement substantive.",
+    "preparer": "site-publication-4e2b7ed18a4f09e90ea6e003980fd0b3a76ad67a",
+    "reviewer": "site-review--w3_Pv5_Q-bHlNKCsplf1sbVwvjHAqym53gByIUEISY",
+    "source_sha256": "ae52d08d05de20292a797316571f0f0f4cd1f76070befe6caf5727d3b9c72a2a",
+    "target_digest": "ab30f9479c830ba6d07619b8474fcc0454beb4fcd0eb4259ec304336e632d2a5"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Paul Erdős"
+    ],
+    "locator": "Erdős (1981), Part III, item 2, equation (2) and the next line, author-archive PDF p. 6.",
+    "path": "README.md",
+    "prior_credit": "Erdős poses the lower-bound question in equation (2) in a list of problems discussed with Simonovits. Page 7 credits Paul Erdős and Miklós Simonovits with the matching upper bound. Their joint paper states that upper bound in equation (5) and the one-edge-deleted cube estimate in equation (4). Its four-cycle estimate gives a lower bound of smaller order for the full cube.",
+    "revision": "4e2b7ed18a4f09e90ea6e003980fd0b3a76ad67a",
+    "sha256": "ae52d08d05de20292a797316571f0f0f4cd1f76070befe6caf5727d3b9c72a2a"
+  },
+  "source_digest": "ae52d08d05de20292a797316571f0f0f4cd1f76070befe6caf5727d3b9c72a2a",
+  "sources": {
+    "README.md": {
+      "sha256": "ae52d08d05de20292a797316571f0f0f4cd1f76070befe6caf5727d3b9c72a2a"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef Erdos576CubeThree.Adjacent (x y : Fin 3 → Bool) : Prop :=\n  ∃ i : Fin 3, x i ≠ y i ∧ ∀ j : Fin 3, j ≠ i → x j = y j\n\ndef Erdos576CubeThree.ContainsCube {n : ℕ} (G : SimpleGraph (Fin n)) : Prop :=\n  ∃ f : (Fin 3 → Bool) ↪ Fin n,\n    ∀ x y : Fin 3 → Bool, Erdos576CubeThree.Adjacent x y → G.Adj (f x) (f y)\n\ndef wishpool_target_prop : Prop :=\n  ∃ c : ℝ, 0 < c ∧ ∃ N : ℕ, ∀ n : ℕ, N ≤ n →\n    ∃ G : SimpleGraph (Fin n),\n      ¬ Erdos576CubeThree.ContainsCube G ∧\n      c * (n : ℝ) ^ (8 / 5 : ℝ) < (G.edgeSet.ncard : ℝ)\n",
+    "state": "preparing",
+    "target_digest": "ab30f9479c830ba6d07619b8474fcc0454beb4fcd0eb4259ec304336e632d2a5"
+  },
+  "target_id": "proposition"
+}
