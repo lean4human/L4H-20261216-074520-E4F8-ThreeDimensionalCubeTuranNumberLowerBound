@@ -9,5 +9,33 @@
   "harness_revision": "4b61356bc65d05ed90cee2f342db5cae1e8c2381",
   "repository": "lean4human/L4H-20261216-074520-E4F8-ThreeDimensionalCubeTuranNumberLowerBound",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "state": "preparing",
+      "target_digest": "ab30f9479c830ba6d07619b8474fcc0454beb4fcd0eb4259ec304336e632d2a5",
+      "source": {
+        "revision": "c936e7ba31e0bc04ee3da6b60e4bad440d758ab7",
+        "path": "README.md",
+        "sha256": "00924d9f46719b8a54c95aecc5305f63c75e15982151766bbb0116734bac6041",
+        "authors": [
+          "Paul Erdős"
+        ],
+        "locator": "Erdős (1981), Part III, item 2, equation (2) and the next line, author-archive PDF p. 6.",
+        "prior_credit": "Erdős poses the lower-bound question in equation (2) in a list of problems discussed with Simonovits. Page 7 credits Paul Erdős and Miklós Simonovits with the matching upper bound. Their joint paper states that upper bound in equation (5) and the one-edge-deleted cube estimate in equation (4). Its four-cycle estimate gives a lower bound of smaller order for the full cube."
+      },
+      "reading": {
+        "en": {
+          "statement": "Let $Q_3$ be the graph on the eight binary triples, with two vertices adjacent exactly when they differ in one coordinate. Let $\\operatorname{ex}(n,Q_3)$ denote the maximum number of edges of a simple graph on $n$ vertices that contains no subgraph isomorphic to $Q_3$. Is there a real constant $c>0$ for which the following holds for every sufficiently large integer $n$?\n\n$$\\operatorname{ex}(n,Q_3)>c\\,n^{8/5}.$$",
+          "title": "A lower bound for the Turán number of the three-dimensional cube (Erdős Problem 576)",
+          "value": "An answer determines whether the known upper bound for the Turán number of the three-dimensional cube has the correct order of growth."
+        },
+        "zh": {
+          "statement": "设 $Q_3$ 为三维立方体图。它的八个顶点是二进制三元组，两个顶点恰好在一个坐标上不同时相邻。设 $\\operatorname{ex}(n,Q_3)$ 为所有含 $n$ 个顶点且没有与 $Q_3$ 同构的子图的简单图的最大边数。是否存在实常数 $c>0$，使得下列不等式对每个充分大的整数 $n$ 都成立？\n\n$$\\operatorname{ex}(n,Q_3)>c\\,n^{8/5}.$$",
+          "title": "三维立方体图极值数的下界（Erdős 第 576 题）",
+          "value": "这个问题的答案将确定三维立方体图极值数的已知上界能否达到正确的增长阶。"
+        }
+      }
+    }
+  }
 }
