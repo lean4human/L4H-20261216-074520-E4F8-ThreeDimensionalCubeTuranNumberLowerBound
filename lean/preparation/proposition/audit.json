@@ -1,0 +1,109 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Equal triples have no differing coordinate. Triples differing in two or three coordinates fail the agreement condition.",
+      "clause": "en-cube-adjacency",
+      "conclusion": "Two triples are adjacent precisely when a single bit differs. Each of the eight vertices then has degree three, giving twelve unordered edges.",
+      "definitions": "The function type on Fin 3 with values in Bool has eight elements. The remaining coordinates must all agree.",
+      "dependencies": "The representation only needs Fin, Bool, function evaluation and equality. Its agreement with the cube skeleton follows by indexing the vertices by their three choices.",
+      "hypotheses": "The three-coordinate Boolean domain fixes the forbidden graph in both versions of the statement.",
+      "nonvacuity": "For example, 000 and 100 certify the adjacency relation by choosing the first coordinate.",
+      "quantifiers": "The vertex description applies to all ordered pairs of Boolean triples and requires a distinguished differing coordinate.",
+      "scope_and_credit": "Er81 Part III, item 2 specifies the edges of a cube in the line immediately following equation (2). The Boolean model represents that specific cube.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For n below eight an injective copy cannot exist. The asymptotic assertion can enlarge its cutoff and restrict to n at least eight.",
+      "clause": "en-extremal-number",
+      "conclusion": "The edge maximum exceeds a real threshold exactly when one cube-free graph on Fin n has edge count strictly above that threshold.",
+      "definitions": "Labeling the vertex set by Fin n preserves ordinary subgraph containment and the cardinality of the unordered edge set.",
+      "dependencies": "Finiteness of Fin n makes the edge set finite and gives finitely many simple graphs. The file uses edgeSet.ncard to count unordered edges.",
+      "hypotheses": "The witness is a simple graph with exactly n vertices and has no injective edge-preserving copy of the cube.",
+      "nonvacuity": "The edgeless graph is cube-free, so the finite family of admissible graphs has a maximum that is attained.",
+      "quantifiers": "For every fixed n, the maximum ranges over all cube-free simple graphs on n vertices. The Lean witness can vary with n.",
+      "scope_and_credit": "The manuscript uses the modern extremal maximum. The forcing threshold defined in Er81 is one more than that maximum.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The complete graph on eight vertices contains a cube under this convention. Removing an edge from the cube itself leaves only eleven edges and prevents a full copy there.",
+      "clause": "en-ordinary-subgraph",
+      "conclusion": "The containment predicate permits additional edges among the images and thus implements the ordinary subgraph convention.",
+      "definitions": "An embedding is an injective function. The forward implication requires the host graph to contain all edges of the cube.",
+      "dependencies": "The containment predicate uses the adjacent-triple definition and the ambient simple graph adjacency relation.",
+      "hypotheses": "Injectivity gives eight distinct host vertices, and the edge-preservation condition involves exactly the twelve required undirected edges.",
+      "nonvacuity": "On the eight vertices of a copy of the cube the identity labeling supplies an embedding satisfying all required adjacencies.",
+      "quantifiers": "The containment definition existentially quantifies the embedding and checks edge preservation for every pair of cube vertices.",
+      "scope_and_credit": "Er81 defines its forcing threshold by subgraph containment. The one-edge-deleted cube in Erdős and Simonovits equation (4) is a separate forbidden graph.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The cutoff may absorb finite exceptional values and be enlarged so that c times n to the power 8/5 is at least two when absorbing the unit shift.",
+      "clause": "en-asymptotic-lower-bound",
+      "conclusion": "The Lean comparison is strictly c times n to the power 8/5 below the edge count. A witness attains that threshold comparison for the extremal number.",
+      "definitions": "Real casts apply to the vertex and edge counts. The exponent is the real fraction 8/5, and edgeSet.ncard counts graph edges once.",
+      "dependencies": "Every threshold from Er81 exceeds the extremal maximum by one. Rescaling c by one half absorbs that shift eventually, and a finite maximizer supplies the graph.",
+      "hypotheses": "The inequality applies to every natural n at least N. The graph at that n must omit all ordinary copies of the three-dimensional cube.",
+      "nonvacuity": "The choice c > 0 and the quantification over all natural numbers above the cutoff require a positive lower bound for infinitely many orders.",
+      "quantifiers": "A positive real c and a natural cutoff N are chosen before n. The graph is chosen after n and may depend on n.",
+      "scope_and_credit": "Equation (2) supplies the lower-bound question. The next page credits the upper bound to Erdős and Simonovits, and the general hypercube question is indexed separately on the same Erdős Problems page.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Equal triples have no differing coordinate. Triples differing in two or three coordinates fail the agreement condition.",
+      "clause": "zh-cube-adjacency",
+      "conclusion": "Two triples are adjacent precisely when a single bit differs. Each of the eight vertices then has degree three, giving twelve unordered edges.",
+      "definitions": "The function type on Fin 3 with values in Bool has eight elements. The remaining coordinates must all agree.",
+      "dependencies": "The representation only needs Fin, Bool, function evaluation and equality. Its agreement with the cube skeleton follows by indexing the vertices by their three choices.",
+      "hypotheses": "The three-coordinate Boolean domain fixes the forbidden graph in both versions of the statement.",
+      "nonvacuity": "For example, 000 and 100 certify the adjacency relation by choosing the first coordinate.",
+      "quantifiers": "The vertex description applies to all ordered pairs of Boolean triples and requires a distinguished differing coordinate.",
+      "scope_and_credit": "Er81 Part III, item 2 specifies the edges of a cube in the line immediately following equation (2). The Boolean model represents that specific cube.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For n below eight an injective copy cannot exist. The asymptotic assertion can enlarge its cutoff and restrict to n at least eight.",
+      "clause": "zh-extremal-number",
+      "conclusion": "The edge maximum exceeds a real threshold exactly when one cube-free graph on Fin n has edge count strictly above that threshold.",
+      "definitions": "Labeling the vertex set by Fin n preserves ordinary subgraph containment and the cardinality of the unordered edge set.",
+      "dependencies": "Finiteness of Fin n makes the edge set finite and gives finitely many simple graphs. The file uses edgeSet.ncard to count unordered edges.",
+      "hypotheses": "The witness is a simple graph with exactly n vertices and has no injective edge-preserving copy of the cube.",
+      "nonvacuity": "The edgeless graph is cube-free, so the finite family of admissible graphs has a maximum that is attained.",
+      "quantifiers": "For every fixed n, the maximum ranges over all cube-free simple graphs on n vertices. The Lean witness can vary with n.",
+      "scope_and_credit": "The manuscript uses the modern extremal maximum. The forcing threshold defined in Er81 is one more than that maximum.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The complete graph on eight vertices contains a cube under this convention. Removing an edge from the cube itself leaves only eleven edges and prevents a full copy there.",
+      "clause": "zh-ordinary-subgraph",
+      "conclusion": "The containment predicate permits additional edges among the images and thus implements the ordinary subgraph convention.",
+      "definitions": "An embedding is an injective function. The forward implication requires the host graph to contain all edges of the cube.",
+      "dependencies": "The containment predicate uses the adjacent-triple definition and the ambient simple graph adjacency relation.",
+      "hypotheses": "Injectivity gives eight distinct host vertices, and the edge-preservation condition involves exactly the twelve required undirected edges.",
+      "nonvacuity": "On the eight vertices of a copy of the cube the identity labeling supplies an embedding satisfying all required adjacencies.",
+      "quantifiers": "The containment definition existentially quantifies the embedding and checks edge preservation for every pair of cube vertices.",
+      "scope_and_credit": "Er81 defines its forcing threshold by subgraph containment. The one-edge-deleted cube in Erdős and Simonovits equation (4) is a separate forbidden graph.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The cutoff may absorb finite exceptional values and be enlarged so that c times n to the power 8/5 is at least two when absorbing the unit shift.",
+      "clause": "zh-asymptotic-lower-bound",
+      "conclusion": "The Lean comparison is strictly c times n to the power 8/5 below the edge count. A witness attains that threshold comparison for the extremal number.",
+      "definitions": "Real casts apply to the vertex and edge counts. The exponent is the real fraction 8/5, and edgeSet.ncard counts graph edges once.",
+      "dependencies": "Every threshold from Er81 exceeds the extremal maximum by one. Rescaling c by one half absorbs that shift eventually, and a finite maximizer supplies the graph.",
+      "hypotheses": "The inequality applies to every natural n at least N. The graph at that n must omit all ordinary copies of the three-dimensional cube.",
+      "nonvacuity": "The choice c > 0 and the quantification over all natural numbers above the cutoff require a positive lower bound for infinitely many orders.",
+      "quantifiers": "A positive real c and a natural cutoff N are chosen before n. The graph is chosen after n and may depend on n.",
+      "scope_and_credit": "Equation (2) supplies the lower-bound question. The next page credits the upper bound to Erdős and Simonovits, and the general hypercube question is indexed separately on the same Erdős Problems page.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "49d30907386c78c5aa3c2c2c96d321f0ff8f92af5af690784287ca334263fefc",
+  "repository": "lean4human/L4H-20261216-074520-E4F8-ThreeDimensionalCubeTuranNumberLowerBound",
+  "reviewer_operation": "site-review--w3_Pv5_Q-bHlNKCsplf1sbVwvjHAqym53gByIUEISY",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The author-archive PDF page 6 gives the forcing-threshold definition, the strict 8/5 lower-bound question in Part III item 2 equation (2), and the cube scope in the next sentence. The finite extremal maximum differs from the threshold by exactly one, which can be absorbed by halving the positive constant and increasing the cutoff. Page 7 credits the matching upper bound to Erdős and Simonovits. Their joint paper distinguishes the full cube in equation (5), the one-edge-deleted cube in equation (4), and the four-cycle estimate in equation (2), which also gives a smaller-order lower bound for the full cube. The 1974 discussion verifies the earlier formulation. The Erdős Problems 576 index links the precise cube question and the broader question of growth by dimension. Both frozen language versions and their Lean fragments preserve the strict bound, ordinary subgraph, graph size and positive constant.",
+  "source_digest": "ae52d08d05de20292a797316571f0f0f4cd1f76070befe6caf5727d3b9c72a2a",
+  "target_id": "proposition"
+}
